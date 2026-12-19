@@ -1,0 +1,31 @@
+{
+  "schema": {
+    "type": "object",
+    "properties": {
+      "token": {
+        "title": "SwitchBot API Token",
+        "type": "string",
+        "format": "password",
+        "required": true,
+        "helpUrl": "https://support.switch-bot.com/hc/en-us/articles/12822710195351-How-to-Obtain-the-Token-and-Key-for-Developers-in-SwitchBot-App",
+        "description": "Token from the SwitchBot app's Developer Options."
+      },
+      "secret": {
+        "title": "SwitchBot API Secret",
+        "type": "string",
+        "format": "password",
+        "required": true,
+        "helpUrl": "https://support.switch-bot.com/hc/en-us/articles/12822710195351-How-to-Obtain-the-Token-and-Key-for-Developers-in-SwitchBot-App",
+        "description": "Secret from Developer Options, used to sign requests."
+      },
+      "pollInterval": {
+        "title": "Poll Interval (seconds)",
+        "type": "integer",
+        "default": 30,
+        "minimum": 10,
+        "advanced": true,
+        "description": "How often to poll device status."
+      }
+    }
+  }
+}
