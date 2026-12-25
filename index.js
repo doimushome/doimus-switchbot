@@ -243,17 +243,15 @@ function signHeaders() {
     .digest("hex");
   return {
     Authorization: "Bearer " + token,
-    sign: sign,
-    t: t,
-    nonce: nonce,
+    sign,
+    t,
+    nonce,
   };
 }
 
 async function apiRequest(method, path, body) {
   const headers = signHeaders();
-  if (body) {
-    headers["Content-Type"] = "application/json";
-  }
+  if (body) headers["Content-Type"] = "application/json";
   const res = await fetch("https://" + API_HOST + API_PREFIX + path, {
     method: method,
     headers: headers,
@@ -263,7 +261,7 @@ async function apiRequest(method, path, body) {
   const data = await res.text();
   try {
     return JSON.parse(data);
-  } catch (e) {
+  } catch {
     throw new Error("Bad API response: " + data.slice(0, 300));
   }
 }
@@ -388,13 +386,11 @@ module.exports = {
       if (!info) return;
       const desc = DEVICE_TYPES[info.deviceType];
       const fn = desc.cmds[key];
-      const cmd = fn
-        ? { ...fn(value), commandType: "command" }
-        : null;
-      if (!cmd) {
+      if (!fn) {
         log("warn", "Unsupported command " + key + " for " + info.deviceType);
         return;
       }
+      const cmd = { ...fn(value), commandType: "command" };
       try {
         const res = await apiRequest(
           "POST",
@@ -402,9 +398,7 @@ module.exports = {
           cmd,
         );
         if (res.statusCode === 100) {
-          const update = {};
-          update[key] = value;
-          api.updateDeviceState(deviceId, update);
+          api.updateDeviceState(deviceId, { [key]: value });
           log("info", "Sent " + cmd.command + " to " + info.name);
         } else {
           log("warn",
@@ -431,9 +425,8 @@ module.exports = {
     lastKnown.clear();
   },
   setConfig(cfg) {
-    const api = savedApi;
-    if (!api) return;
+    if (!savedApi) return;
     this.stop();
-    this.start(cfg, api);
+    this.start(cfg, savedApi);
   },
 };
