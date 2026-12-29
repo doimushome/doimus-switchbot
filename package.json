@@ -1,6 +1,6 @@
 {
   "name": "doimus-switchbot",
-  "version": "0.0.3",
+  "version": "0.0.4",
   "description": "Doimus plugin for SwitchBot smart devices",
   "license": "MIT",
   "author": "Matteo Crippa",
